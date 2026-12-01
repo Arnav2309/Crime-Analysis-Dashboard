@@ -1,101 +1,148 @@
-# 🚔 Crime Analysis Dashboard — Los Angeles
+# Crime Analysis Dashboard — Los Angeles
 
-An end-to-end Machine Learning web application and data visualization dashboard for analyzing Los Angeles crime patterns and predicting crime categories based on spatio-temporal features.
+## Overview
 
-Built with **Streamlit**, **Scikit-Learn**, **Folium**, and **Plotly**.
+The Crime Analysis Dashboard is a machine learning-based web application developed to analyze crime patterns across Los Angeles. It combines data analytics, geospatial visualization, and predictive modeling to provide insights into crime distribution, temporal trends, and geographical hotspots.
 
----
+The application allows users to explore historical crime records through interactive visualizations and predict potential crime categories based on geographical and temporal information.
 
-## 🌟 Key Features
+**Technologies:** Python, Streamlit, Scikit-Learn, Pandas, Plotly, Folium
 
-- **📊 High-Level Overview & Analytics:**
-  - Metric cards for total incidents, unique categories, top crime, and active zones.
-  - Interactive monthly crime trend line charts and category breakdown donut charts.
-  - Stacked bar charts showing crime distributions across geographic zones.
-  - Interactive tabular data browser with zone-level filtering.
+## Features
 
-- **🗺️ Interactive Geospatial Maps:**
-  - **📍 Crime Dot Map:** Visualizes ~20,000 crime records color-coded by category with custom legends and category filtering.
-  - **🔥 Crime Density Heat Map:** Folium-based dynamic heat map showing real-time crime concentration hotspots from low density (blue) to high density (red).
+### 1. Crime Analytics and Data Visualization
 
-- **🤖 Machine Learning Crime Predictor:**
-  - Pre-trained **Random Forest Classifier** predicting the most probable crime category for any given coordinate, hour, day of the week, and month.
-  - Provides safety guidance and historical context based on the predicted category.
-  - State persistence prevents prediction results from disappearing on re-renders.
+- Displays key statistics, including total incidents, unique crime categories, frequently reported crimes, and active geographical zones.
+- Visualizes monthly crime trends using interactive line charts.
+- Provides crime category distributions through interactive donut charts.
+- Compares crime distributions across geographical zones using stacked bar charts.
+- Includes an interactive data browser with zone-level filtering.
 
----
+### 2. Geospatial Crime Analysis
 
-## 📁 Project Structure
+- **Crime Distribution Map:** Displays approximately 20,000 crime records across Los Angeles, categorized using different colors for easier identification.
+- **Crime Density Heatmap:** Visualizes crime concentration across geographical locations to identify potential hotspots.
+- Supports interactive map exploration and category-based filtering.
 
-```
+### 3. Machine Learning-Based Crime Prediction
+
+- Uses a pre-trained Random Forest Classifier to predict the most probable crime category.
+- Accepts geographical and temporal inputs, including latitude, longitude, hour, day, and month.
+- Incorporates K-Means clustering to divide geographical locations into six zones.
+- Provides historical context and safety-related information based on prediction results.
+
+## Machine Learning Architecture
+
+| Component | Description |
+|---|---|
+| Classification Algorithm | Random Forest Classifier |
+| Number of Estimators | 200 |
+| Maximum Tree Depth | 20 |
+| Clustering Algorithm | K-Means |
+| Number of Clusters | 6 |
+| Input Features | Latitude, Longitude, Hour, Day, Month, Zone |
+| Prediction Target | Crime Category |
+| Dataset Size | Approximately 20,000 incident records |
+
+### Crime Categories
+
+The prediction model works with the following crime classifications:
+
+- Property Crimes
+- Violent Crimes
+- Crimes Against Public Order
+- Fraud
+
+## Project Structure
+
+```text
 Crime-Analysis-Dashboard/
 │
 ├── data/
-│   └── crime_data.csv        # 20,000 Los Angeles crime records
+│   └── crime_data.csv
 │
 ├── model/
-│   ├── model.pkl             # Pre-trained Random Forest classifier
-│   └── encoder.pkl           # LabelEncoder for crime category mappings
+│   ├── model.pkl
+│   └── encoder.pkl
 │
 ├── src/
-│   ├── preprocess.py         # Data cleaning and feature engineering pipeline
-│   └── train.py              # K-Means clustering and Random Forest training script
+│   ├── preprocess.py
+│   └── train.py
 │
-├── app.py                    # Multi-page Streamlit dashboard application
-├── .gitignore                # Git ignore rules for clean repository state
-└── README.md                 # Project documentation
+├── app.py
+├── .gitignore
+└── README.md
 ```
 
----
+## Installation and Setup
 
-## 🧠 Machine Learning Architecture
+### Prerequisites
 
-| Component | Detail |
-|---|---|
-| **Classifier** | Random Forest Classifier (`n_estimators=200`, `max_depth=20`) |
-| **Clustering** | K-Means Clustering (`n_clusters=6`) for geographic zone discretization |
-| **Input Features** | `Latitude`, `Longitude`, `hour` (0–23), `day` (0–6), `month` (1–12), `zone` (0–5) |
-| **Target Output** | `Crime_Category` (Property Crimes, Violent Crimes, Crimes against Public Order, Fraud) |
-| **Dataset Size** | 20,000 incident reports from LAPD open data |
-
----
-
-## 🚀 Getting Started
+- Python 3.9 or later
+- Git
+- pip package manager
 
 ### 1. Clone the Repository
+
 ```bash
-git clone https://github.com/mohit-s30/Crime-Analysis-Dashboard.git
+git clone https://github.com/Arnav2309/Crime-Analysis-Dashboard.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd Crime-Analysis-Dashboard
 ```
 
-### 2. Install Dependencies
+### 3. Install Dependencies
+
 ```bash
-pip install streamlit pandas scikit-learn plotly folium streamlit-folium
+pip install streamlit pandas numpy scikit-learn plotly folium streamlit-folium
 ```
 
-*(Optional: If Git LFS is required for the pre-trained model file)*
-```bash
-git lfs install
-git lfs pull
-```
+### 4. Run the Application
 
-### 3. Run the Dashboard
 ```bash
 python -m streamlit run app.py
 ```
-Open [http://localhost:8501](http://localhost:8501) in your browser.
+
+### 5. Access the Dashboard
+
+Open the following URL in your browser:
+
+```text
+http://localhost:8501
+```
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Web application development |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical computations |
+| Scikit-Learn | Machine learning and clustering |
+| Random Forest | Crime category prediction |
+| K-Means | Geographical zone clustering |
+| Plotly | Interactive data visualization |
+| Folium | Geospatial mapping |
+| Streamlit-Folium | Integration of interactive maps with Streamlit |
+
+## Applications
+
+- Analysis of historical crime patterns.
+- Identification of geographical crime hotspots.
+- Exploration of crime trends across different time periods.
+- Machine learning-based crime category prediction.
+- Data-driven exploration of geographical crime distribution.
+
+## Author
+
+**Arnav**
+
+GitHub: [Arnav2309](https://github.com/Arnav2309)
 
 ---
 
-## 🛠️ Tech Stack
-
-- **Frontend & App Framework:** [Streamlit](https://streamlit.io/)
-- **Data Manipulation:** [Pandas](https://pandas.pydata.org/), [NumPy](https://numpy.org/)
-- **Machine Learning:** [Scikit-Learn](https://scikit-learn.org/)
-- **Visualizations:** [Plotly Express](https://plotly.com/python/), [Folium](https://python-visualization.github.io/folium/), [Streamlit-Folium](https://github.com/randyzwitch/streamlit-folium)
-
----
-
-## 👤 Author
-
-- GitHub: [@mohit-s30](https://github.com/mohit-s30)
+*This project is intended for educational and analytical purposes. Predictions represent patterns learned from historical data and should not be treated as definitive assessments of future criminal activity or individual safety.*
